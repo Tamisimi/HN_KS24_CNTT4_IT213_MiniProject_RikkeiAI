@@ -1,0 +1,1 @@
+# HN_KS24_CNTT4_IT213_MiniProject_RikkeiAI
