@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: rikkei-internal-ai-assistant
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/postgres}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: false
+
+  ai:
+    openai:
+      api-key: ${OPEN_ROUTER_API_KEY:}
+      base-url: ${OPEN_ROUTER_BASED_URL:https://openrouter.ai/api/v1}
+      chat:
+        options:
+          model: ${OPEN_ROUTER_MODEL:google/gemini-2.5-flash}
+          temperature: 0.2
+      embedding:
+        options:
+          model: ${EMBEDDING_MODEL:text-embedding-3-small}
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1536
+        initialize-schema: true
+
+server:
+  port: 8080
+
+rikkei:
+  documents:
+    pdf-classpath: Rikkeisoft_SoTayNhanVien_2026.pdf
+    upload-dir: ./uploads
+
+logging:
+  level:
+    com.rikkei: INFO
+    org.springframework.ai: DEBUG
